@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  laravel_franken:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: image_laravel_franken
+    ports:
+      - "8000:8000"
+    restart: always
+    networks:
+      - app-network
+    depends_on:
+      - db
+    volumes:
+      - ./storage:/var/www/storage          # Sync storage folder
+      - ./public/assets/img:/var/www/public/assets/img  # Sync image assets
+
+  db:
+    image: mariadb:10.11
+    restart: always
+    environment:
+      MYSQL_DATABASE: laravel_app
+      MYSQL_ROOT_PASSWORD: larapp
+      MYSQL_USER: llarapp
+      MYSQL_PASSWORD: llarapp123
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./db_backups:/db_backups            # Backup folder for SQL dumps
+    networks:
+      - app-network
+
+  # auto-backup connection
+  db_backup:
+    image: mariadb:10.11
+    environment:
+      MYSQL_DATABASE: laravel_app
+      MYSQL_ROOT_PASSWORD: larapp
+      MYSQL_USER: llarapp
+      MYSQL_PASSWORD: llarapp123
+    depends_on:
+      - db
+    volumes:
+      - ./db_backups:/db_backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          mysqldump -h db -u $$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE > /db_backups/backup-$(date +%Y-%m-%d_%H-%M-%S).sql;
+          sleep 604800;
+        done
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  dbdata:
+    driver: local

@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+@import 'highlight.js/styles/tokyo-night-dark.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --color-primary-50: oklch(0.979 0.021 166.113);
+  --color-primary-100: oklch(0.95 0.052 163.051);
+  --color-primary-200: oklch(0.905 0.093 164.15);
+  --color-primary-300: oklch(0.845 0.143 164.978);
+  --color-primary-400: oklch(0.765 0.177 163.223);
+  --color-primary-500: oklch(0.696 0.17 162.48);
+  --color-primary-600: oklch(0.596 0.145 163.225);
+  --color-primary-700: oklch(0.508 0.118 165.612);
+  --color-primary-800: oklch(0.432 0.095 166.913);
+  --color-primary-900: oklch(0.378 0.077 168.94);
+  --color-primary-950: oklch(0.262 0.051 172.552);
+
+  --color-secondary-50: oklch(0.986 0.031 120.757);
+  --color-secondary-100: oklch(0.967 0.067 122.328);
+  --color-secondary-200: oklch(0.938 0.127 124.321);
+  --color-secondary-300: oklch(0.897 0.196 126.665);
+  --color-secondary-400: oklch(0.841 0.238 128.85);
+  --color-secondary-500: oklch(0.768 0.233 130.85);
+  --color-secondary-600: oklch(0.648 0.2 131.684);
+  --color-secondary-700: oklch(0.532 0.157 131.589);
+  --color-secondary-800: oklch(0.453 0.124 130.933);
+  --color-secondary-900: oklch(0.405 0.101 131.063);
+  --color-secondary-950: oklch(0.274 0.072 132.109);
+
+  --animate-bounce-in: bouncein .5s ease-in;
+  --animate-footer-product: footer-slide 0.3s ease-in-out;
+  --animate-popup-in: popup-in .5s ease-in-out;
+  --animate-idleY: idleY 3s linear infinite;
+  --animate-fade-in-right-bounce: fade-in-right-bounce .7s ease-in-out .1s;
+  --animate-fade-in-left-bounce: fade-in-left-bounce .5s ease-in-out .1s;
+  --animate-fade-in-left-bounce-2: fade-in-left-bounce .7s ease-in-out .1s;
+  --animate-fade-in-left-bounce-3: fade-in-left-bounce 1s ease-in-out .1s;
+
+  @keyframes bouncein {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes footer-slide {
+    from {
+      transform: translateY(100%);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes popup-in {
+
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+
+    50% {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+
+    75% {
+      transform: scale(0.9);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes idleY {
+    0% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-right-bounce {
+    0% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    50% {
+      transform: translateX(-10px);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fade-in-left-bounce {
+    0% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+
+    50% {
+      transform: translateX(10px);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@layer base {
+
+  html,
+  body {
+    @apply dark:bg-slate-950;
+  }
+}
+
+@utility btn-gradient {
+  @apply bg-gradient-to-r from-green-500 via-primary-500 to-secondary-600;
+}
+
+@utility btn-gradient-2 {
+  @apply bg-gradient-to-r from-green-500 to-secondary-500;
+}
+
+.text-outline {
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: #111827;
+  text-stroke-width: 1px;
+  text-stroke-color: #111827;
+  color: transparent;
+
+  @variant dark {
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #f9fafb;
+    text-stroke-width: 1px;
+    text-stroke-color: #f9fafb;
+    color: transparent;
+  }
+}
+
+.short-kbd {
+  @apply rounded-[4px] border border-b-[3px] border-slate-400 bg-slate-300 px-1 py-0.5 font-mono dark:border-slate-300 dark:bg-transparent;
+}
+
+.social-links {
+  @apply relative rounded-xl p-4 transition-colors backdrop-blur-md dark:bg-[#1d263a] bg-white/50 hover:text-white/70 dark:hover:text-white/85;
+}
+
+.cardo {
+  @apply bg-slate-100 dark:bg-slate-900 p-4 shadow-md rounded-lg space-y-4;
+}
+
+.post-content {
+  @apply relative prose prose-amber dark:prose-invert prose-sm md:prose-lg prose-li:marker:text-primary-500 prose-img:w-[38rem] prose-img:my-6 prose-img:mx-auto prose-img:bg-slate-300 prose-img:rounded-md prose-a:text-primary-500 dark:prose-a:text-primary-400 prose-a:text-pretty prose-a:underline hover:prose-a:text-primary-600 dark:hover:prose-a:text-primary-500 prose-a:font-semibold;
+}
+
+.post-content blockquote {
+  @apply bg-primary-100 dark:bg-primary-900 w-max max-w-full hover:bg-primary-200 dark:hover:bg-primary-800 shadow-md transition-colors ease-in-out duration-300 rounded-md p-1 mb-6 hover:scale-105 my-3 rounded-l-none border-l-4 border-primary-500;
+}
+
+.post-content blockquote p {
+  @apply text-slate-800 dark:text-slate-200 break-words;
+}
+
+.post-content :where(:not(pre) > code) {
+  @apply p-1 m-2 bg-primary-300 dark:bg-primary-800 rounded-md before:content-none after:content-none;
+}
+
+.err-info .centerbox {
+  transform: translate(calc(var(--x) / 25), calc(var(--y) / 25));
+}
+
+.err-info:nth-child(1) {
+  filter: blur(10px);
+}
+
+.err-info:nth-child(2) {
+  clip-path: circle(300px at var(--x) var(--y));
+}
+
+.label-s-positioning {
+  @apply left-2 md:left-1/4 lg:left-1/3 xl:left-1/2;
+}
+
+/* .chroma {
+  @apply relative p-2 pt-8 my-2 rounded-md overflow-x-scroll ;
+} */
+.copy-btn {
+  @apply absolute -translate-y-7 right-3 border-none rounded-md px-2 py-2 mr-3 cursor-pointer opacity-25;
+}
+
+.product-desc::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  /* Naik di atas kartu */
+  left: 2px;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-primary-600);
+  /* Merah, seperti pin klasik */
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+  border: 2px solid white;
+}
+
+.product-desc {
+  @apply overflow-visible;
+}

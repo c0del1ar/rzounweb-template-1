@@ -1,0 +1,74 @@
+{
+  "_Cpj98o6Y.js": {
+    "file": "js/Cpj98o6Y.js",
+    "name": "jquery"
+  },
+  "_DP2rzg_V.js": {
+    "file": "js/DP2rzg_V.js",
+    "name": "simplebar"
+  },
+  "_DQ6A_Blw.js": {
+    "file": "js/DQ6A_Blw.js",
+    "name": "clipboard"
+  },
+  "_DySGKcHs.js": {
+    "file": "js/DySGKcHs.js",
+    "name": "hljs",
+    "imports": [
+      "_Cpj98o6Y.js"
+    ],
+    "css": [
+      "css/hljs.css"
+    ]
+  },
+  "_hljs.css": {
+    "file": "css/hljs.css",
+    "src": "_hljs.css"
+  },
+  "_l0sNRNKZ.js": {
+    "file": "js/l0sNRNKZ.js",
+    "name": "bootstrap"
+  },
+  "resources/css/admin.css": {
+    "file": "css/admin.css",
+    "src": "resources/css/admin.css",
+    "isEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "css/app.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/admin.js": {
+    "file": "js/admin2.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_Cpj98o6Y.js"
+    ],
+    "css": [
+      "css/admin2.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "js/app2.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_Cpj98o6Y.js",
+      "_DQ6A_Blw.js",
+      "_DySGKcHs.js"
+    ],
+    "css": [
+      "css/app2.css"
+    ]
+  },
+  "resources/js/rendermodel.js": {
+    "file": "js/rendermodel.js",
+    "name": "rendermodel",
+    "src": "resources/js/rendermodel.js",
+    "isEntry": true
+  }
+}
